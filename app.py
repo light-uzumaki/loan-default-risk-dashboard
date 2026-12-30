@@ -45,7 +45,13 @@ def load_reports():
 
 @st.cache_resource
 def load_model():
-    return joblib.load(MODEL_PATH)
+    try:
+        return joblib.load(MODEL_PATH)
+    except Exception as error:
+        print("Could not load saved model, retraining:", repr(error))
+        import runpy
+        runpy.run_path("03_train_model.py", run_name="__main__")
+        return joblib.load(MODEL_PATH)
 
 
 @st.cache_data
